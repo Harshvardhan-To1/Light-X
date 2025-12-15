@@ -213,7 +213,7 @@ class LightXApp(fal.App):
             return target_path
 
         with tempfile.TemporaryDirectory() as temp_dir:
-            opts = SimpleNamespace(**request.model_dump())
+            opts = SimpleNamespace(**request.dict())
             opts.save_dir = temp_dir
             opts.device = "cuda"
             opts.weight_dtype = torch.bfloat16
